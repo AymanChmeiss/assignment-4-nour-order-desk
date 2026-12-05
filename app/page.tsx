@@ -10,6 +10,18 @@ export default function Home() {
 const totalOrders = orders.length;
 const pendingOrders = orders.filter((o) => o.status === "Pending").length;
 const deliveredOrders = orders.filter((o) => o.status === "Delivered").length;
+const [isSubmitting, setIsSubmitting] = useState(false);
+const [formError, setFormError] = useState("");
+const [form, setForm] = useState({
+  customerName: "",
+  phone: "",
+  productName: "",
+  quantity: "1",
+  unitPrice: "",
+});
+function updateField(name: string, value: string) {
+  setForm((prev) => ({ ...prev, [name]: value }));
+}
 
   useEffect(() => {
   async function loadOrders() {
@@ -46,6 +58,65 @@ const deliveredOrders = orders.filter((o) => o.status === "Delivered").length;
     <p className="text-2xl font-bold">{deliveredOrders}</p>
   </div>
 </div>
+
+<form className="border p-4 mb-6 grid gap-3 max-w-md">
+  <h2 className="text-lg font-bold">Add order</h2>
+
+  <label className="grid gap-1">
+    Customer name
+    <input
+      className="border px-2 py-1"
+      value={form.customerName}
+      onChange={(e) => updateField("customerName", e.target.value)}
+    />
+  </label>
+
+  <label className="grid gap-1">
+    Phone
+    <input
+      className="border px-2 py-1"
+      value={form.phone}
+      onChange={(e) => updateField("phone", e.target.value)}
+    />
+  </label>
+
+  <label className="grid gap-1">
+    Product
+    <input
+      className="border px-2 py-1"
+      value={form.productName}
+      onChange={(e) => updateField("productName", e.target.value)}
+    />
+  </label>
+
+  <label className="grid gap-1">
+    Quantity
+    <input
+      className="border px-2 py-1"
+      value={form.quantity}
+      onChange={(e) => updateField("quantity", e.target.value)}
+    />
+  </label>
+
+  <label className="grid gap-1">
+    Unit price (USD)
+    <input
+      className="border px-2 py-1"
+      value={form.unitPrice}
+      onChange={(e) => updateField("unitPrice", e.target.value)}
+    />
+  </label>
+  {formError && <p role="alert">{formError}</p>}
+
+<button
+  type="submit"
+  disabled={isSubmitting}
+  className="border px-3 py-1"
+>
+  {isSubmitting ? "Saving..." : "Add order"}
+</button>
+</form>
+
 
     {status === "loading" && <p>Loading orders...</p>}
 
