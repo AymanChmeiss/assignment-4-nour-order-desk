@@ -40,6 +40,23 @@ function updateField(name: string, value: string) {
   }
   loadOrders();
 }, [attempt]);
+ async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  setFormError("");
+  setIsSubmitting(true);
+
+  const payload = {
+    customerName: form.customerName,
+    phone: form.phone,
+    productName: form.productName,
+    quantity: Number(form.quantity),
+    unitPrice: Number(form.unitPrice),
+  };
+
+  console.log(payload); // مؤقت للتجربة فقط
+
+  setIsSubmitting(false);
+}
 
   return (
   <main className="p-8">
@@ -59,7 +76,7 @@ function updateField(name: string, value: string) {
   </div>
 </div>
 
-<form className="border p-4 mb-6 grid gap-3 max-w-md">
+<form onSubmit={handleSubmit} className="border p-4 mb-6 grid gap-3 max-w-md">
   <h2 className="text-lg font-bold">Add order</h2>
 
   <label className="grid gap-1">
