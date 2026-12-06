@@ -53,9 +53,33 @@ function updateField(name: string, value: string) {
     unitPrice: Number(form.unitPrice),
   };
 
-  console.log(payload); // مؤقت للتجربة فقط
+  try {
+    const response = await fetch("/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
 
-  setIsSubmitting(false);
+    if (!response.ok) {
+      const data = await response.json();
+      setFormError(data.error ?? "Could not save the order.");
+      return;
+    }
+
+    const created: Order = await response.json();
+    setOrders((prev) => [...prev, created]);
+    setForm({
+      customerName: "",
+      phone: "",
+      productName: "",
+      quantity: "1",
+      unitPrice: "",
+    });
+  } catch {
+    setFormError("Could not reach the server. Please try again.");
+  } finally {
+    setIsSubmitting(false);
+  }
 }
 
   return (
