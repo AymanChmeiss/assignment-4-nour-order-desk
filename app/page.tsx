@@ -10,6 +10,8 @@ export default function Home() {
 const totalOrders = orders.length;
 const pendingOrders = orders.filter((o) => o.status === "Pending").length;
 const deliveredOrders = orders.filter((o) => o.status === "Delivered").length;
+const [selectedId, setSelectedId] = useState<string | null>(null);
+const selectedOrder = orders.find((o) => o.id === selectedId);
 const [isSubmitting, setIsSubmitting] = useState(false);
 const [formError, setFormError] = useState("");
 const [form, setForm] = useState({
@@ -191,7 +193,10 @@ function updateField(name: string, value: string) {
         </thead>
         <tbody>
           {orders.map((order) => (
-            <tr key={order.id}>
+            <tr key={order.id}
+            onClick={() => setSelectedId(order.id)}
+            className="cursor-pointer"
+            >
               <td>{order.customerName}</td>
               <td>{order.productName}</td>
               <td>{order.quantity}</td>
@@ -202,6 +207,24 @@ function updateField(name: string, value: string) {
         </tbody>
       </table>
     )}
+    {selectedOrder && (
+  <section className="border p-4 mt-6 max-w-md">
+    <h2 className="text-lg font-bold mb-2">Order details</h2>
+    <p>Customer: {selectedOrder.customerName}</p>
+    <p>Phone: {selectedOrder.phone}</p>
+    <p>Product: {selectedOrder.productName}</p>
+    <p>Quantity: {selectedOrder.quantity}</p>
+    <p>Unit price: ${selectedOrder.unitPrice.toFixed(2)}</p>
+    <p>Total: ${selectedOrder.total.toFixed(2)}</p>
+    <p>Status: {selectedOrder.status}</p>
+    <button
+      onClick={() => setSelectedId(null)}
+      className="border px-3 py-1 mt-3"
+    >
+      Close
+    </button>
+  </section>
+)}
   </main>
 );
 }
