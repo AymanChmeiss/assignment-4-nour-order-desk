@@ -83,6 +83,26 @@ function updateField(name: string, value: string) {
     setIsSubmitting(false);
   }
 }
+async function changeStatus(id: string, newStatus: string) {
+  try {
+    const response = await fetch(`/api/orders/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: newStatus }),
+    });
+
+    if (!response.ok) {
+      const data = await response.json();
+      setFormError(data.error ?? "Could not update the order.");
+      return;
+    }
+
+    const updated: Order = await response.json();
+    setOrders((prev) => prev.map((o) => (o.id === updated.id ? updated : o)));
+  } catch {
+    setFormError("Could not reach the server. Please try again.");
+  }
+}
 
   return (
   <main className="p-8">
@@ -216,7 +236,18 @@ function updateField(name: string, value: string) {
     <p>Quantity: {selectedOrder.quantity}</p>
     <p>Unit price: ${selectedOrder.unitPrice.toFixed(2)}</p>
     <p>Total: ${selectedOrder.total.toFixed(2)}</p>
-    <p>Status: {selectedOrder.status}</p>
+    <label className="grid gap-1 mt-2">
+  Status
+  <select
+    className="border px-2 py-1"
+    value={selectedOrder.status}
+    onChange={(e) => changeStatus(selectedOrder.id, e.target.value)}
+  >
+    <option value="Pending">Pending</option>
+    <option value="Preparing">Preparing</option>
+    <option value="Delivered">Delivered</option>
+  </select>
+</label>
     <button
       onClick={() => setSelectedId(null)}
       className="border px-3 py-1 mt-3"
