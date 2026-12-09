@@ -11,6 +11,7 @@ const totalOrders = orders.length;
 const pendingOrders = orders.filter((o) => o.status === "Pending").length;
 const deliveredOrders = orders.filter((o) => o.status === "Delivered").length;
 const [selectedId, setSelectedId] = useState<string | null>(null);
+const [confirmingDelete, setConfirmingDelete] = useState(false);
 const selectedOrder = orders.find((o) => o.id === selectedId);
 const [isSubmitting, setIsSubmitting] = useState(false);
 const [formError, setFormError] = useState("");
@@ -99,6 +100,24 @@ async function changeStatus(id: string, newStatus: string) {
 
     const updated: Order = await response.json();
     setOrders((prev) => prev.map((o) => (o.id === updated.id ? updated : o)));
+  } catch {
+    setFormError("Could not reach the server. Please try again.");
+  }
+}
+ async function deleteOrder(id: string) {
+  try {
+    const response = await fetch(`/api/orders/${id}`, { method: "DELETE" });
+
+    if (!response.ok) {
+      const data = await response.json();
+      setFormError(data.error ?? "Could not delete the order.");
+      return;
+    }
+
+    // 204: الجسم فارغ، لا نستدعي response.json()
+    setOrders((prev) => prev.filter((o) => o.id !== id));
+    setSelectedId(null);
+    setConfirmingDelete(false);
   } catch {
     setFormError("Could not reach the server. Please try again.");
   }
@@ -248,6 +267,31 @@ async function changeStatus(id: string, newStatus: string) {
     <option value="Delivered">Delivered</option>
   </select>
 </label>
+ {!confirmingDelete ? (
+  <button
+    onClick={() => setConfirmingDelete(true)}
+    className="border px-3 py-1 mt-3 mr-2"
+  >
+    Delete
+  </button>
+) : (
+  <div role="alert" className="mt-3">
+    <p>Delete this order? This cannot be undone.</p>
+    <button
+      onClick={() => deleteOrder(selectedOrder.id)}
+      className="border px-3 py-1 mr-2"
+    >
+      Yes, delete
+    </button>
+    <button
+      onClick={() => setConfirmingDelete(false)}
+      className="border px-3 py-1"
+    >
+      Cancel
+    </button>
+  </div>
+  
+)}
     <button
       onClick={() => setSelectedId(null)}
       className="border px-3 py-1 mt-3"
