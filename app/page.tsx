@@ -220,31 +220,34 @@ async function changeStatus(id: string, newStatus: string) {
     {status === "ready" && orders.length === 0 && <p>No orders yet.</p>}
 
     {status === "ready" && orders.length > 0 && (
+      <div className="overflow-x-auto">
+
       <table className="w-full text-left">
-        <thead>
-          <tr>
-            <th>Customer</th>
-            <th>Product</th>
-            <th>Qty</th>
-            <th>Total</th>
-            <th>Status</th>
-          </tr>
-        </thead>
+       <thead>
+  <tr>
+    <th className="px-2">Customer</th>
+    <th className="px-2">Product</th>
+    <th className="px-2">Qty</th>
+    <th className="px-2">Total</th>
+    <th className="px-2">Status</th>
+  </tr>
+</thead>
         <tbody>
           {orders.map((order) => (
             <tr key={order.id}
             onClick={() => setSelectedId(order.id)}
             className="cursor-pointer"
             >
-              <td>{order.customerName}</td>
-              <td>{order.productName}</td>
-              <td>{order.quantity}</td>
-              <td>${order.total.toFixed(2)}</td>
-              <td>{order.status}</td>
+              <td className="px-2">{order.customerName}</td>
+              <td className="px-2">{order.productName}</td>
+              <td className="px-2">{order.quantity}</td>
+              <td className="px-2">${order.total.toFixed(2)}</td>
+              <td className="px-2">{order.status}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
     )}
     {selectedOrder && (
   <section className="border p-4 mt-6 max-w-md">
