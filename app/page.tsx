@@ -188,8 +188,11 @@ async function changeStatus(id: string, newStatus: string) {
       onChange={(e) => updateField("unitPrice", e.target.value)}
     />
   </label>
-  {formError && <p role="alert">{formError}</p>}
-
+  {formError && (
+  <p role="alert" className="text-red-700 font-medium">
+    {formError}
+  </p>
+)}
 <button
   type="submit"
   disabled={isSubmitting}
