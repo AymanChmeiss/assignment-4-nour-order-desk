@@ -234,10 +234,19 @@ async function changeStatus(id: string, newStatus: string) {
 </thead>
         <tbody>
           {orders.map((order) => (
-            <tr key={order.id}
-            onClick={() => setSelectedId(order.id)}
-            className="cursor-pointer"
-            >
+            <tr
+  key={order.id}
+  onClick={() => setSelectedId(order.id)}
+  onKeyDown={(e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setSelectedId(order.id);
+    }
+  }}
+  tabIndex={0}
+  aria-label={`View order for ${order.customerName}`}
+  className="cursor-pointer focus:outline focus:outline-2"
+>
               <td className="px-2">{order.customerName}</td>
               <td className="px-2">{order.productName}</td>
               <td className="px-2">{order.quantity}</td>
