@@ -84,12 +84,16 @@ function updateField(name: string, value: string) {
     setIsSubmitting(false);
   }
 }
-async function changeStatus(id: string, newStatus: string) {
+async function updateOrderField(
+  id: string,
+  changes: { status?: string; quantity?: number }
+) {
+  setFormError("");
   try {
     const response = await fetch(`/api/orders/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ status: newStatus }),
+      body: JSON.stringify(changes),
     });
 
     if (!response.ok) {
@@ -267,7 +271,23 @@ async function changeStatus(id: string, newStatus: string) {
     <p>Customer: {selectedOrder.customerName}</p>
     <p>Phone: {selectedOrder.phone}</p>
     <p>Product: {selectedOrder.productName}</p>
-    <p>Quantity: {selectedOrder.quantity}</p>
+    <label className="grid gap-1 mt-2">
+  Quantity
+  <input
+    type="number"
+    min={1}
+    step={1}
+    className="border px-2 py-1"
+    defaultValue={selectedOrder.quantity}
+    key={selectedOrder.id + "-" + selectedOrder.quantity}
+    onBlur={(e) => {
+      const value = Number(e.target.value);
+      if (value !== selectedOrder.quantity) {
+        updateOrderField(selectedOrder.id, { quantity: value });
+      }
+    }}
+  />
+</label>
     <p>Unit price: ${selectedOrder.unitPrice.toFixed(2)}</p>
     <p>Total: ${selectedOrder.total.toFixed(2)}</p>
     <label className="grid gap-1 mt-2">
@@ -275,7 +295,7 @@ async function changeStatus(id: string, newStatus: string) {
   <select
     className="border px-2 py-1"
     value={selectedOrder.status}
-    onChange={(e) => changeStatus(selectedOrder.id, e.target.value)}
+    onChange={(e) => updateOrderField(selectedOrder.id, { status: e.target.value })}
   >
     <option value="Pending">Pending</option>
     <option value="Preparing">Preparing</option>
