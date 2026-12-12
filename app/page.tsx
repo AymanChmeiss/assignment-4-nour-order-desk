@@ -252,7 +252,7 @@ async function updateOrderField(
   }}
   tabIndex={0}
   aria-label={`View order for ${order.customerName}`}
-  className="cursor-pointer focus:outline focus:outline-2"
+  className="cursor-pointer focus:outline-2"
 >
               <td className="px-2">{order.customerName}</td>
               <td className="px-2">{order.productName}</td>
