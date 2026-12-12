@@ -135,3 +135,44 @@ Deletes an order.
 - Success: `204` with no body.
 - Unknown id (including a second delete of the same id): `404`
   `{ "error": "Order not found" }`
+
+  ## Examples (PowerShell)
+
+List orders:
+
+```powershell
+curl.exe http://localhost:3000/api/orders
+```
+
+Create an order:
+
+```powershell
+curl.exe -X POST http://localhost:3000/api/orders `
+  -H "Content-Type: application/json" `
+  -d '{\"customerName\":\"Demo Customer\",\"phone\":\"DEMO-001\",\"productName\":\"Vanilla Candle\",\"quantity\":3,\"unitPrice\":8}'
+```
+
+Update an order:
+
+```powershell
+curl.exe -X PATCH http://localhost:3000/api/orders/<id> `
+  -H "Content-Type: application/json" `
+  -d '{\"quantity\":4,\"status\":\"Preparing\"}'
+```
+
+Delete an order:
+
+```powershell
+curl.exe -X DELETE http://localhost:3000/api/orders/<id>
+```
+
+## Testing notes
+
+Every endpoint was tested with Thunder Client. Screenshots are in
+`docs/evidence/` and are described in `docs/TESTING.md`.
+
+## Known limitation
+
+Orders are stored in server memory. They reset when the server restarts and
+are not shared across multiple server instances. This is a learning
+limitation, not a persistence solution.
