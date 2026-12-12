@@ -57,3 +57,81 @@ Example:
 |---|---|
 | 400 | Invalid input or malformed JSON |
 | 404 | Order not found |
+
+## Endpoints
+
+### GET /api/orders
+Returns all orders.
+
+- Success: `200` with an array of orders.
+
+### GET /api/orders/{id}
+Returns one order.
+
+- Success: `200` with the order object.
+- Unknown id: `404` `{ "error": "Order not found" }`
+
+### POST /api/orders
+Creates an order. The server generates `id`, calculates `total`, and sets
+`status` to `Pending`.
+
+Request:
+
+```json
+{
+  "customerName": "Demo Customer",
+  "phone": "DEMO-001",
+  "productName": "Vanilla Candle",
+  "quantity": 3,
+  "unitPrice": 8
+}
+```
+
+Response `201`:
+
+```json
+{
+  "id": "server-generated-id",
+  "customerName": "Demo Customer",
+  "phone": "DEMO-001",
+  "productName": "Vanilla Candle",
+  "quantity": 3,
+  "unitPrice": 8,
+  "total": 24,
+  "status": "Pending"
+}
+```
+
+Errors (`400`):
+
+- `{ "error": "Customer name is required and cannot be blank" }`
+- `{ "error": "Quantity must be a positive integer" }`
+- `{ "error": "Malformed JSON in request body" }`
+
+### PATCH /api/orders/{id}
+Updates only the fields you send. Omitted fields keep their stored values.
+`total` is recalculated when `quantity` or `unitPrice` changes.
+
+Request:
+
+```json
+{ "quantity": 4, "status": "Preparing" }
+```
+
+Response `200`: the full updated order, with `"total": 32` for an order
+priced at 8.
+
+Errors:
+
+- `400` `{ "error": "Provide at least one editable field to update" }`
+- `400` `{ "error": "Status must be one of: Pending, Preparing, Delivered" }`
+- `404` `{ "error": "Order not found" }` (checked before the body)
+
+A rejected request leaves the stored order unchanged.
+
+### DELETE /api/orders/{id}
+Deletes an order.
+
+- Success: `204` with no body.
+- Unknown id (including a second delete of the same id): `404`
+  `{ "error": "Order not found" }`
