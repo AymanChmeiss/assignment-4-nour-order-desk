@@ -1,0 +1,20 @@
+## 1. Tracing "Add order"
+
+When Nour clicks "Add order", the `handleSubmit` function in `app/page.tsx`
+runs. It first calls `e.preventDefault()` to stop the browser from reloading
+the page, which is the default behavior when a form is submitted. It then builds
+a `payload` and converts `quantity` and `unitPrice` to numbers with `Number()`,
+because form inputs always give text. It sends a `POST` request with `fetch` to
+`/api/orders`.
+
+In `app/api/orders/route.ts`, the `POST` function reads the body. If the JSON is
+malformed, it returns a `400` response with "Malformed JSON in request body".
+Otherwise it calls `validateCreate` in `lib/validation.ts`. If validation fails,
+it returns `400` with the error message and stops, so the store is never
+touched. If validation succeeds, it calls `createOrder`, which generates the
+`id`, calculates the `total`, and sets the status to `"Pending"`. The server
+responds with `201` and the full order.
+
+Back in the page, `setOrders` adds the new order to the `orders` state. The
+table and the summary cards are derived from `orders`, so they update
+automatically, and the form is cleared.
