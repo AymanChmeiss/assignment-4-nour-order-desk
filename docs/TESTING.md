@@ -36,3 +36,19 @@ Route (app)
 ○  (Static)   prerendered as static content
 ƒ  (Dynamic)  server-rendered on demand
 ```
+
+## API tests (Thunder Client)
+
+All results below were observed while the server ran locally. Screenshots are in `docs/evidence/`.
+
+| # | Test | Expected | Actual | Evidence |
+|---|------|----------|--------|----------|
+| 1 | GET /api/orders | 200, array | 200, array of orders | 01 |
+| 2 | GET /api/orders/{id} | 200, one order | 200, one order | 02 |
+| 3 | GET unknown id | 404 | 404 `Order not found` | 03 |
+| 4 | POST valid order | 201, server id, total 24, Pending | 201, as expected | 04 |
+| 5 | GET list after POST | new order visible | visible | 05 |
+| 6 | PATCH quantity 4, status Preparing | 200, total 32 | 200, total 32 | 06 |
+| 7 | PATCH quantity -2 | 400, order unchanged | 400, unchanged | 07 |
+| 8 | DELETE existing order | 204, no body | 204, empty body | 08 |
+| 9 | GET deleted order | 404 | 404 | 09 |
