@@ -88,3 +88,24 @@ Note: steps 1-3 were run together in one session. Steps 4, 5 and 7 are proven
 by Thunder Client screenshots taken earlier (07, 21, 09), on data that no
 longer exists because orders reset when the server restarts. They were not
 re-run in the same session as steps 1-3.
+
+## What I could not verify
+
+These were not tested during this assignment:
+
+- `unitPrice` as non-numeric text (for example `"abc"`) and with more than two
+  decimals (for example `8.255`). The code rejects them in `checkUnitPrice`,
+  but I did not send these requests.
+- `DELETE` on an unknown id. I tested `GET` and `PATCH` on unknown ids only.
+- `PATCH` with quantity `0`, `-1` or `1.5`. I tested `-2` only (POST was tested
+  with `0`, `-1` and `1.5`).
+- Whitespace-only `customerName` or `productName`. I tested a blank phone only.
+- UI behavior when the server goes down during a delete or an update.
+- The layout on a real phone. I only used the browser device emulator.
+- Screen readers. I tested keyboard use (Tab and Enter) only.
+- Behavior with multiple server instances.
+
+## Known limitation
+
+Orders live in server memory. They reset when the server restarts and are
+not shared across instances. This is a learning limitation, not persistence.
