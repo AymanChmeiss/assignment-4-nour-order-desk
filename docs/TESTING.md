@@ -70,3 +70,21 @@ All results below were observed while the server ran locally. Screenshots are in
 | 19 | PATCH with `id: "hacked-id"` and quantity 2 | id unchanged | 200, id unchanged, total recalculated | 19 |
 | 20 | GET `hacked-id` afterwards | 404 | 404 `Order not found` | 20 |
 | 21 | POST with `total: 0` | server ignores it | 201, total 24 | 21 |
+
+
+## Maya's acceptance scenario
+
+| # | Step | Result | Evidence |
+|---|------|--------|----------|
+| 1 | Add 3 Vanilla Candles at $8 (UI) | total 24.00, Pending | 33 |
+| 2 | Change quantity to 4 (UI) | total 32.00 | 34 |
+| 3 | Change status to Delivered (UI) | Pending count down, Delivered count up | 35 |
+| 4 | PATCH quantity -2 (Thunder Client) | 400, order unchanged | 07 |
+| 5 | POST with `total: 0` (Thunder Client) | server returned total 24 | 21 |
+| 6 | Create an accidental order and delete it (UI) | row removed, counters updated | 29, 30 |
+| 7 | GET the deleted order (Thunder Client) | 404 | 09 |
+
+Note: steps 1-3 were run together in one session. Steps 4, 5 and 7 are proven
+by Thunder Client screenshots taken earlier (07, 21, 09), on data that no
+longer exists because orders reset when the server restarts. They were not
+re-run in the same session as steps 1-3.
