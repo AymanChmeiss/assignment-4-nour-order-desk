@@ -52,3 +52,21 @@ All results below were observed while the server ran locally. Screenshots are in
 | 7 | PATCH quantity -2 | 400, order unchanged | 400, unchanged | 07 |
 | 8 | DELETE existing order | 204, no body | 204, empty body | 08 |
 | 9 | GET deleted order | 404 | 404 | 09 |
+
+
+## API error cases (Thunder Client)
+
+| # | Test | Expected | Actual | Evidence |
+|---|------|----------|--------|----------|
+| 10 | POST without customerName | 400, useful message | 400 `Customer name is required and cannot be blank` | 10 |
+| 11 | POST blank phone (spaces only) | 400 | 400 `Phone is required and cannot be blank` | 11 |
+| 12 | POST quantity 0 | 400 | 400 `Quantity must be a positive integer` | 12 |
+| 13 | POST quantity -1 | 400 | 400, same message | 13 |
+| 14 | POST quantity 1.5 | 400 | 400, same message | 14 |
+| 15 | POST unitPrice -5 | 400 | 400 `Unit price must be a number of 0 or more` | 15 |
+| 16 | PATCH status `Flying` | 400 | 400 `Status must be one of: Pending, Preparing, Delivered` | 16 |
+| 17 | POST malformed JSON | 400, not 500 | 400 `Malformed JSON in request body` | 17 |
+| 18 | PATCH empty body `{}` | 400 | 400 `Provide at least one editable field to update` | 18 |
+| 19 | PATCH with `id: "hacked-id"` and quantity 2 | id unchanged | 200, id unchanged, total recalculated | 19 |
+| 20 | GET `hacked-id` afterwards | 404 | 404 `Order not found` | 20 |
+| 21 | POST with `total: 0` | server ignores it | 201, total 24 | 21 |
