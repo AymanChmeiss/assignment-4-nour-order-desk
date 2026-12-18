@@ -18,3 +18,15 @@ responds with `201` and the full order.
 Back in the page, `setOrders` adds the new order to the `orders` state. The
 table and the summary cards are derived from `orders`, so they update
 automatically, and the form is cleared.
+
+## 2. Where is `total` calculated?
+
+`total` is calculated on the server by `calculateTotal` in
+`lib/orders-store.ts`. It is called by `createOrder` when an order is created
+and by `updateOrder` when the quantity or price changes.
+
+This matters because the client cannot be trusted. When I sent `total: 0`
+with Thunder Client, the server ignored it and returned `201` with `total: 24`.
+If only the page calculated it, anyone could bypass the page and store a wrong
+amount. The function also works in cents, so decimal errors such as
+`0.1 * 3` do not appear in money values.
