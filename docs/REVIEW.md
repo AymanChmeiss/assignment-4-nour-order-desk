@@ -46,3 +46,16 @@ So the stored order stayed unchanged. When I fetched it again with
 `GET /api/orders/{id}`, it still had `quantity: 4` and `total: 32`.
 A similar case is a `POST` without `customerName`, which also returned `400`
 and added nothing to the list (screenshot 10).
+
+## 4. PATCH versus replacing the whole object
+
+`PATCH` changes only the fields I send. When I sent `{ "quantity": 4 }`, only
+`quantity` changed. `customerName`, `phone` and the other fields kept their old
+values, and `total` was recalculated by the server.
+
+This works because `updateOrder` in `lib/orders-store.ts` copies the old order
+with `{ ...orders[index], ...changes }` and then writes the new fields on top.
+
+If I replaced the whole object, the new body would take the place of the old
+order. Sending only `{ "quantity": 4 }` would delete every field I did not
+include. That is why `PATCH` is safer for small edits.
