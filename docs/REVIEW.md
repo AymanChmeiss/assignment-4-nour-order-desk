@@ -59,3 +59,15 @@ with `{ ...orders[index], ...changes }` and then writes the new fields on top.
 If I replaced the whole object, the new body would take the place of the old
 order. Sending only `{ "quantity": 4 }` would delete every field I did not
 include. That is why `PATCH` is safer for small edits.
+
+## 5. What happens after a server restart
+
+Orders are stored in server memory only. When the server restarts, the process
+starts again, the array is created from scratch, and only the three seed orders
+remain. Any order I added or edited, such as `Maya Demo`, is lost, and the seed
+orders get new ids.
+
+Reloading a file during development does not reset the data, because the array
+is kept on `globalThis`. A full restart does. This is a known limitation of the
+assignment: in-memory storage is not persistence, and it would not work across
+multiple server instances either.
