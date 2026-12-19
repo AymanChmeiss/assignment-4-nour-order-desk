@@ -39,3 +39,11 @@ the three seed orders remain) and are not shared across multiple server
 instances. This is a learning limitation, not a persistence solution.
 
 All customer data in this project is fictional.
+
+## Documentation
+
+- [Plan](docs/PLAN.md)
+- [API reference](docs/API.md)
+- [Testing](docs/TESTING.md)
+- [Review answers](docs/REVIEW.md)
+- Evidence screenshots: (docs/evidence)
