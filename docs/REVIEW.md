@@ -71,3 +71,14 @@ Reloading a file during development does not reset the data, because the array
 is kept on `globalThis`. A full restart does. This is a known limitation of the
 assignment: in-memory storage is not persistence, and it would not work across
 multiple server instances either.
+
+## 6. An AI suggestion I verified
+
+The AI first suggested moving the fetch outside `useEffect` and removing one
+`setStatus("loading")` call. I applied it and ran `npm run lint`, but ESLint
+still reported the synchronous `setState` error, so the suggestion was
+incomplete.
+
+The next suggestion was to keep the fetch inside `useEffect` and use an
+`attempt` counter for the retry button. After I applied it, `npm run lint`
+passed with no errors (see the build checks in `docs/TESTING.md`).
