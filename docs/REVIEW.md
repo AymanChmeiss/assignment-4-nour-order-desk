@@ -30,3 +30,19 @@ with Thunder Client, the server ignored it and returned `201` with `total: 24`.
 If only the page calculated it, anyone could bypass the page and store a wrong
 amount. The function also works in cents, so decimal errors such as
 `0.1 * 3` do not appear in money values.
+
+## 3. A rejected request
+
+I sent `PATCH /api/orders/{id}` with the body `{ "quantity": -2 }`. The server
+replied `400` with `{ "error": "Quantity must be a positive integer" }`
+(screenshot 07).
+
+The request was rejected by `checkQuantity` in `lib/validation.ts`, which
+`validateUpdate` calls. `-2` is below 1, so it fails. The `PATCH` handler then
+returns `400` immediately, before it reaches `updateOrder`, which is the only
+function that writes to the store.
+
+So the stored order stayed unchanged. When I fetched it again with
+`GET /api/orders/{id}`, it still had `quantity: 4` and `total: 32`.
+A similar case is a `POST` without `customerName`, which also returned `400`
+and added nothing to the list (screenshot 10).
