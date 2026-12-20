@@ -46,4 +46,4 @@ All customer data in this project is fictional.
 - [API reference](docs/API.md)
 - [Testing](docs/TESTING.md)
 - [Review answers](docs/REVIEW.md)
-- Evidence screenshots: (docs/evidence)
+- [Evidence screenshots](docs/evidence)
